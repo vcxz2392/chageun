@@ -24,10 +24,16 @@
         android:theme="@style/Theme.Chageun">
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Gleo AI 음성 명령: assets/schema.json 의 OPEN_SELF_GUIDE -->
+            <intent-filter>
+                <action android:name="OPEN_SELF_GUIDE" />
+                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
     </application>

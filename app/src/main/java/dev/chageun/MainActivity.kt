@@ -1,5 +1,6 @@
 package dev.chageun
 
+import android.content.Intent
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
@@ -59,14 +60,32 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
     private lateinit var watcher: VehicleWatcher
     private var tts: TextToSpeech? = null
     private var ttsReady = false
+    // Gleo 가 안내를 열라고 할 때마다 1씩 올려 화면을 안내로 넘긴다
+    private val guideRequest = mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         watcher = VehicleWatcher(this).also { it.start() }
         tts = TextToSpeech(this, this)
+        handleGleo(intent)
         setContent {
             val status by watcher.status.collectAsStateWithLifecycle()
-            App(status = status, speak = ::speak)
+            App(status = status, guideRequest = guideRequest.intValue, speak = ::speak)
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleGleo(intent)
+    }
+
+    private fun handleGleo(intent: Intent?) {
+        val item = GleoAction.guideItem(intent) ?: return
+        if (item == "washer_fluid") {
+            guideRequest.intValue++
+            GleoAction.respond(this, "success", "Opened the washer fluid refill guide.")
+        } else {
+            GleoAction.respond(this, "fail", "No guide is available for this task yet.")
         }
     }
 
@@ -87,10 +106,15 @@ class MainActivity : ComponentActivity(), TextToSpeech.OnInitListener {
 }
 
 @Composable
-private fun App(status: CarStatus, speak: (String) -> Unit) {
+private fun App(status: CarStatus, guideRequest: Int, speak: (String) -> Unit) {
     var screen by remember { mutableStateOf(Screen.HOME) }
     var demoLow by remember { mutableStateOf(false) }
     val washerLow = status.washerLow == true || demoLow
+
+    // "글레오, 워셔액 어떻게 넣어?" → 경고 없이도 바로 안내를 연다
+    LaunchedEffect(guideRequest) {
+        if (guideRequest > 0) screen = Screen.GUIDE
+    }
 
     // 차에서 워셔액 부족 신호가 오면 알림 화면으로 넘어가고 음성으로 알린다
     LaunchedEffect(washerLow) {

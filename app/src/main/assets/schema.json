@@ -1,0 +1,27 @@
+{
+  "packageName": "dev.chageun",
+  "appDescription": "Guides drivers step by step through simple car care tasks they can do themselves, such as refilling washer fluid.",
+  "version": "0.1.0",
+  "invokeWord": "차근차근",
+  "actionCalls": [
+    {
+      "type": "function",
+      "function": {
+        "component": "activity",
+        "name": "OPEN_SELF_GUIDE",
+        "description": "Opens a step-by-step guide for a car care task the driver can do without a mechanic.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "type": "string",
+              "description": "The car care task to guide.",
+              "enum": ["washer_fluid"]
+            }
+          },
+          "required": ["item"]
+        }
+      }
+    }
+  ]
+}
