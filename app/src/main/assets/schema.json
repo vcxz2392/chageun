@@ -1,6 +1,6 @@
 {
   "packageName": "dev.chageun",
-  "appDescription": "Guides drivers step by step through simple car care tasks they can do themselves, such as refilling washer fluid.",
+  "appDescription": "Guides drivers step by step through simple car care tasks they can do themselves, such as refilling washer fluid or topping up tire pressure.",
   "version": "0.1.0",
   "invokeWord": "차근차근",
   "actionCalls": [
@@ -16,7 +16,7 @@
             "item": {
               "type": "string",
               "description": "The car care task to guide.",
-              "enum": ["washer_fluid"]
+              "enum": ["washer_fluid", "tire_pressure"]
             }
           },
           "required": ["item"]

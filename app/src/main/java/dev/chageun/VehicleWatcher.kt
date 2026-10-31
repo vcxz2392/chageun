@@ -1,7 +1,11 @@
 package dev.chageun
 
 import ai.pleos.playground.vehicle.Vehicle
+import ai.pleos.playground.vehicle.api.model.telltale.Telltales
+import ai.pleos.playground.vehicle.constant.telltale.TelltaleState
+import ai.pleos.playground.vehicle.constant.telltale.TelltaleType
 import ai.pleos.playground.vehicle.listener.LowWasherFluidWaringListener
+import ai.pleos.playground.vehicle.listener.TelltaleInfoListener
 import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,6 +20,8 @@ data class CarStatus(
     val message: String? = null,
     /** 이 차(에뮬레이터)가 워셔액 경고를 지원하지 않으면 false */
     val washerSupported: Boolean = true,
+    /** 지금 켜져 있는 경고등. null 은 아직 값을 못 받았거나 지원하지 않는 차. */
+    val telltales: Set<TelltaleType>? = null,
 )
 
 /**
@@ -34,6 +40,18 @@ class VehicleWatcher(context: Context) {
         }
 
         override fun onFailed(e: Exception) = fail("워셔액 상태 구독 실패", e)
+    }
+
+    private val telltaleListener = object : TelltaleInfoListener {
+        override fun onTelltaleInfoUpdated(info: Telltales?) = updateTelltales(info)
+
+        override fun onFailed(e: Exception) = fail("경고등 구독 실패", e)
+    }
+
+    private fun updateTelltales(info: Telltales?) {
+        val on = info?.telltales.orEmpty().filter { it.state != TelltaleState.OFF }.map { it.type }.toSet()
+        log("telltales on: $on")
+        _status.update { it.copy(telltales = on) }
     }
 
     fun start() {
@@ -59,6 +77,13 @@ class VehicleWatcher(context: Context) {
                 _status.update { it.copy(washerSupported = false) }
             },
         )
+        safety.checkTelltalesCapabilities(
+            {
+                safety.getTelltalesInfo(::updateTelltales) { fail("경고등 조회 실패", it) }
+                safety.registerTelltales(telltaleListener)
+            },
+            { Log.w(TAG, "telltales not supported", it) },
+        )
         probeSupport()
     }
 
@@ -79,6 +104,7 @@ class VehicleWatcher(context: Context) {
 
     fun stop() {
         runCatching { vehicle.getSafety().unregisterLowWasherFluidWaringState(washerListener) }
+        runCatching { vehicle.getSafety().unregisterTelltales(telltaleListener) }
         runCatching { vehicle.release() }
     }
 
