@@ -310,13 +310,11 @@ private fun Guide(model: AppViewModel) {
     val index = model.guideStep
     val step = steps[index]
     Row(Modifier.fillMaxSize().padding(40.dp), horizontalArrangement = Arrangement.spacedBy(40.dp)) {
-        // 사진 자리 (실제 사진으로 교체 예정)
-        Box(
-            Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(16.dp)).background(c.photo),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(step.photo, fontSize = 30.sp, color = c.muted, textAlign = TextAlign.Center)
-        }
+        StepIllustration(
+            art = step.art,
+            colors = ArtColors(line = c.ink, muted = c.muted, accent = c.accent, accentSoft = c.accentSoft, bg = c.paper),
+            modifier = Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(16.dp)).background(c.photo).padding(20.dp),
+        )
         Column(Modifier.weight(1f).fillMaxHeight()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${index + 1} / ${steps.size}", fontSize = 27.sp, color = c.muted, modifier = Modifier.weight(1f))

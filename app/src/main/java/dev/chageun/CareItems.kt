@@ -2,12 +2,12 @@ package dev.chageun
 
 import ai.pleos.playground.vehicle.constant.telltale.TelltaleType
 
-/** 안내 한 단계. photo 는 차종별 사진 자리(사진을 받으면 drawable 로 교체). */
+/** 안내 한 단계. art 는 단계 그림(차종별 사진이 생기면 사진으로 바꿀 수 있다). */
 data class GuideStep(
     val title: String,
     val body: String,
     val voice: String,
-    val photo: String,
+    val art: StepArt,
 )
 
 /** 경고를 받았을 때 운전자가 할 수 있는 대응의 세 갈래. */
@@ -24,7 +24,7 @@ enum class CareKind(val label: String) {
 
 /**
  * 경고 하나에 대한 대응 내용. 항목을 늘릴 때는 [CareItems] 에 데이터만 추가한다.
- * 문구는 GV70 오너스 매뉴얼과 대조했고, 위치·색·시간은 GV70 사진을 찍은 뒤 확정한다.
+ * 문구는 GV70 오너스 매뉴얼과 대조했다. 뚜껑 색·작업 시간처럼 차를 직접 봐야 아는 말은 쓰지 않는다.
  */
 data class CareItem(
     val id: String,
@@ -62,8 +62,8 @@ object CareItems {
         name = "워셔액 부족",
         situation = "유리를 닦으려는데 워셔액이 안 나와요",
         alertTitle = "워셔액이 부족해요",
-        alertBody = "지금 바로 멈출 필요는 없어요.\n차를 세운 뒤 5분이면 직접 채울 수 있어요.",
-        alertVoice = "워셔액이 부족해요. 차를 세운 뒤 5분이면 직접 채울 수 있어요.",
+        alertBody = "지금 바로 멈출 필요는 없어요.\n차를 세운 뒤 직접 채울 수 있어요.",
+        alertVoice = "워셔액이 부족해요. 차를 세운 뒤 직접 채울 수 있어요.",
         startLabel = "직접 채우는 법 보기",
         doneBody = "워셔액을 직접 채웠어요. 계기판의 워셔액 경고가 꺼졌는지 확인해 보세요.",
         steps = listOf(
@@ -71,37 +71,37 @@ object CareItems {
                 title = "차 세우기",
                 body = "평평한 곳에 세우고 P로 바꾼 뒤 주차 브레이크를 걸어 주세요. 시동을 끄고, 방금 달렸다면 엔진이 식을 때까지 기다리세요.",
                 voice = "평평한 곳에 세우고, P로 바꾼 뒤 주차 브레이크를 걸고 시동을 꺼 주세요.",
-                photo = "차 세우기 (GV70 사진 자리)",
+                art = StepArt.PARK,
             ),
             GuideStep(
                 title = "보닛(후드) 레버 당기기",
                 body = "운전석 발밑 왼쪽에 보닛 그림이 있는 레버가 있어요. 당기면 보닛이 살짝 올라와요.",
                 voice = "운전석 발밑 왼쪽에 있는 보닛 레버를 당겨 주세요.",
-                photo = "보닛 레버 (GV70 사진 자리)",
+                art = StepArt.HOOD_LEVER,
             ),
             GuideStep(
                 title = "보닛 열기",
                 body = "보닛을 살짝 들고, 가운데 안쪽 레버를 위로 누른 채 들어 올리세요. 중간쯤 올리면 저절로 열려요.",
                 voice = "보닛을 살짝 들고, 가운데 안쪽 레버를 위로 누른 채 들어 올려 주세요.",
-                photo = "2차 열림 레버 (GV70 사진 자리)",
+                art = StepArt.HOOD_LATCH,
             ),
             GuideStep(
                 title = "워셔액 뚜껑 찾기",
                 body = "물 뿌리는 그림이 있는 뚜껑이 워셔액 주입구예요. 다른 뚜껑(엔진오일·냉각수)은 열지 마세요.",
                 voice = "물 뿌리는 그림이 있는 뚜껑을 찾아 열어 주세요.",
-                photo = "워셔액 뚜껑 (GV70 사진 자리)",
+                art = StepArt.WASHER_CAP,
             ),
             GuideStep(
                 title = "워셔액 붓기",
                 body = "자동차용 워셔액을 부어 주세요. 겨울에는 겨울용을 쓰세요. 냉각수나 부동액을 넣으면 안 돼요.",
                 voice = "자동차용 워셔액을 부어 주세요. 냉각수나 부동액을 넣으면 안 돼요.",
-                photo = "워셔액 붓는 모습 (GV70 사진 자리)",
+                art = StepArt.POUR,
             ),
             GuideStep(
                 title = "마무리",
                 body = "뚜껑을 닫고 장갑·걸레가 없는지 본 뒤 보닛을 내려 아래로 밀어 닫으세요. 살짝 들어 봐서 안 열리면 끝이에요.",
                 voice = "뚜껑을 닫고 보닛을 내려 아래로 밀어 닫아 주세요. 살짝 들어 봐서 안 열리면 끝이에요.",
-                photo = "보닛 닫기 (GV70 사진 자리)",
+                art = StepArt.CLOSE_HOOD,
             ),
         ),
     )
@@ -122,31 +122,31 @@ object CareItems {
                 title = "타이어 살펴보기",
                 body = "네 바퀴를 눈으로 보세요. 눈에 띄게 주저앉았거나 찢어졌다면 여기서 멈추고 보험사 긴급출동을 부르세요.",
                 voice = "네 바퀴를 살펴봐 주세요. 주저앉았거나 찢어졌다면 긴급출동을 불러 주세요.",
-                photo = "타이어 살펴보기 (GV70 사진 자리)",
+                art = StepArt.TIRE_CHECK,
             ),
             GuideStep(
                 title = "적정 공기압 확인",
                 body = "운전석 문을 열면 문틀에 스티커가 있어요. 타이어가 식었을 때 기준의 적정 공기압이 적혀 있고, 앞뒤 숫자가 다를 수 있어요.",
                 voice = "운전석 문틀 스티커에서 적정 공기압 숫자를 확인해 주세요.",
-                photo = "운전석 문틀 스티커 (GV70 사진 자리)",
+                art = StepArt.DOOR_STICKER,
             ),
             GuideStep(
                 title = "공기 주입기 찾기",
                 body = "가까운 주유소나 세차장에 공기 주입기가 있어요. 주행 직후면 숫자가 높게 나오니, 멀리 달린 뒤라면 서비스센터에 물어보세요.",
                 voice = "가까운 주유소나 세차장의 공기 주입기로 가 주세요.",
-                photo = "공기 주입기 (사진 자리)",
+                art = StepArt.AIR_PUMP,
             ),
             GuideStep(
                 title = "공기 넣기",
                 body = "타이어의 작은 고무 캡을 돌려 빼고, 주입기에 스티커 숫자를 맞춘 뒤 입구를 꾹 눌러 끼우세요.",
                 voice = "고무 캡을 빼고, 스티커 숫자에 맞춰 공기를 넣어 주세요.",
-                photo = "공기 넣는 모습 (사진 자리)",
+                art = StepArt.INFLATE,
             ),
             GuideStep(
                 title = "마무리",
                 body = "고무 캡을 다시 돌려 끼우세요. 나머지 바퀴도 각자 스티커 숫자에 맞춰 주세요.",
                 voice = "고무 캡을 다시 끼우고, 나머지 바퀴도 똑같이 맞춰 주세요.",
-                photo = "고무 캡 닫기 (사진 자리)",
+                art = StepArt.VALVE_CAP,
             ),
         ),
     )
