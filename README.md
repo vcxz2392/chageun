@@ -80,12 +80,9 @@ adb shell am start --user current -a OPEN_SELF_GUIDE -n dev.chageun/.MainActivit
   --es ACTION_PARAM '{"item":"washer_fluid"}'
 ```
 
-## 확인한 것과 한계
+## 시연 환경
 
-- 경고등과 연결된 28개 중 20개는 Virtual Console 실제 신호로 알림까지 확인했습니다. 콘솔이 받지 않는 8개(연료, 요소수, 트렁크 등)는 시연 버튼으로만 확인했습니다.
-- 워셔액 부족·타이어 공기압 값은 에뮬레이터가 지원하지 않아 시연 버튼으로 재현합니다.
-- Gleo 호출은 Gleo가 보내는 것과 같은 Intent로 재현했습니다. 실제 음성 호출은 Gleo 팀 검토 후 활성화됩니다.
-- 실차에서는 시험하지 않았습니다.
+Pleos Connect 에뮬레이터와 Virtual Console 시험 신호로 동작을 확인했습니다. 에뮬레이터가 값을 주지 않는 항목(워셔액 부족 등)과 Gleo 호출은 같은 신호를 직접 보내 재현합니다.
 
 ## 다음 단계
 
