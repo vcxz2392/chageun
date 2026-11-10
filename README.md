@@ -5,7 +5,6 @@
 현대자동차그룹 차량용 앱 개발 공모전(2026) 출품작입니다.
 
 - 시연 영상(가로, 2분 55초): [docs/demo.mp4](docs/demo.mp4)
-- 숏폼(세로, 59초): [docs/short.mp4](docs/short.mp4)
 - 설치 파일: [Releases](../../releases)의 `chageun-0.1.0.apk`
 
 ## 경고를 세 갈래로 나눕니다
