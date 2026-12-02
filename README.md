@@ -29,35 +29,35 @@
 
 **워셔액 부족 알림: 직접 채울 수 있다고 알려 줌**
 
-![워셔액 부족 알림: 직접 채울 수 있다고 알려 줌](docs/01_washer_alert.jpg)
+![워셔액 부족 알림: 직접 채울 수 있다고 알려 줌](docs/screens/01_washer_alert.jpg)
 
 **안내 2단계: 보닛 레버 당기기**
 
-![안내 2단계: 보닛 레버 당기기](docs/02_washer_lever.jpg)
+![안내 2단계: 보닛 레버 당기기](docs/screens/02_washer_lever.jpg)
 
 **안내 4단계: 워셔액 뚜껑 찾기**
 
-![안내 4단계: 워셔액 뚜껑 찾기](docs/03_washer_cap.jpg)
+![안내 4단계: 워셔액 뚜껑 찾기](docs/screens/03_washer_cap.jpg)
 
 **안전벨트 경고: 매면 스스로 완료**
 
-![안전벨트 경고: 매면 스스로 완료](docs/04_seatbelt.jpg)
+![안전벨트 경고: 매면 스스로 완료](docs/screens/04_seatbelt.jpg)
 
 **주행 중: 화면 대신 음성으로만 알림**
 
-![주행 중: 화면 대신 음성으로만 알림](docs/05_driving.jpg)
+![주행 중: 화면 대신 음성으로만 알림](docs/screens/05_driving.jpg)
 
 **엔진 경고: 직접 조치하지 않고 서비스센터로 넘김**
 
-![엔진 경고: 직접 조치하지 않고 서비스센터로 넘김](docs/06_engine_handoff.jpg)
+![엔진 경고: 직접 조치하지 않고 서비스센터로 넘김](docs/screens/06_engine_handoff.jpg)
 
 **위험 경고: 어떤 화면에서든 먼저 띄움**
 
-![위험 경고: 어떤 화면에서든 먼저 띄움](docs/07_urgent_oil.jpg)
+![위험 경고: 어떤 화면에서든 먼저 띄움](docs/screens/07_urgent_oil.jpg)
 
 **정비소 기록: 켜지고 꺼진 시각**
 
-![정비소 기록: 켜지고 꺼진 시각](docs/08_records.jpg)
+![정비소 기록: 켜지고 꺼진 시각](docs/screens/08_records.jpg)
 
 안내 그림은 실제 차 사진 대신 쓰는 선 그림으로, 어느 차에서나 같은 부분만 그렸습니다. 문구는 GV70 오너스 매뉴얼과 대조했습니다.
 
